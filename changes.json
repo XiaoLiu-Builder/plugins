@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "updated_at": "2026-12-05T06:01:15.000Z",
+  "plugin_count": 11,
+  "withdrawn_count": 0,
+  "entries": [
+    {
+      "id": "local.capture-shortcut",
+      "version": "0.2.2",
+      "channel": "alpha",
+      "sha256": "796949f8caf76ebafa4116c4ca03643b3b87a893d833171e138aa23a55255aff"
+    },
+    {
+      "id": "reims.agent",
+      "version": "0.1.0",
+      "channel": "stable",
+      "sha256": "0c662804508b1b6b06e10f80f395b28814cc4e280907f833c5e629d3293dac79"
+    },
+    {
+      "id": "official.lang.zh-tw",
+      "version": "1.0.1",
+      "channel": "stable",
+      "sha256": "96b4261b3d15ecb3723391b8ca46c4b8e1cf975d8a60f269a595d47a4e824d89"
+    },
+    {
+      "id": "community.lang.ko-kr",
+      "version": "1.0.0",
+      "channel": "stable",
+      "sha256": "9e4dca0c87afd550e4988c33043d1437c4031ed0da279ac26d98425a76bb2157"
+    },
+    {
+      "id": "abadx.lang.es-es",
+      "version": "1.0.1",
+      "channel": "stable",
+      "sha256": "0cc657e11f93999de0c50fa96530582631dbbcc88481e5897d27eeb7d745da45"
+    },
+    {
+      "id": "community.lang.ar-sa",
+      "version": "1.1.4",
+      "channel": "stable",
+      "sha256": "db58f2c3a820b9bc20665f02f3f4d72b067cfaddffb849b9d17c60e95899f883"
+    },
+    {
+      "id": "yfl520.theme.wallpaper-studio",
+      "version": "1.1.0",
+      "channel": "stable",
+      "sha256": "f2af730f8701964e3becbdf826cba112b9b38f76f146b02ca00cf0db82a0000d"
+    },
+    {
+      "id": "reimscommunity.usb-passthrough",
+      "version": "0.1.0-beta.6",
+      "channel": "alpha",
+      "sha256": "23987e25408f6ffbf9ec645818836fcf770971e29be4790e38efad8e94d4818d"
+    },
+    {
+      "id": "reimscommunity.usb-redir",
+      "version": "0.1.0-alpha.1",
+      "channel": "alpha",
+      "sha256": "807a7d01ca6dd8690a14b4c75c92c9fec649818ccd0aab63c10d8170ac8a564c"
+    },
+    {
+      "id": "reims.goldengate",
+      "version": "0.1.0-alpha.2",
+      "channel": "alpha",
+      "sha256": "8d7b75c4b6f365e05443128eb018b2ec16b5084c24cb1a0d00648647dc0c737f"
+    },
+    {
+      "id": "reims.coherence",
+      "version": "0.1.0-alpha.23",
+      "channel": "alpha",
+      "sha256": "d4872b97446190a1fd7671bf5d07ce7f7bc7b0ef006cab6a088f599060a4ffcd"
+    }
+  ]
+}
