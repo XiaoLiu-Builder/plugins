@@ -236,7 +236,7 @@ function inferVersionFromTag(tagName, tagPrefix) {
   return s
 }
 
-async function resolveLatestReleaseCandidates(entry, channel) {
+async function resolveLatestReleaseCandidates(entry, channel, trust) {
   if (!entry.repo) {
     throw new Error('auto-tracked plugin entry must specify repo (owner/name)')
   }
@@ -269,8 +269,8 @@ async function resolveLatestReleaseCandidates(entry, channel) {
     candidates.push(cand)
   }
   if (candidates.length === 0) {
-    // Fall back to all matching releases (e.g. if repo only has prereleases).
-    if (allReleases.length > 0) {
+    // Official stable entries must never silently fall back to prereleases.
+    if (allReleases.length > 0 && !(trust === 'official' && channel === 'stable')) {
       candidates.push(...allReleases)
     } else {
       throw new Error(`no matching ${channel} GitHub Release with a .zip plugin asset found in ${entry.repo}`)
@@ -279,14 +279,30 @@ async function resolveLatestReleaseCandidates(entry, channel) {
   return { candidates, allReleases, totalDownloads }
 }
 
-async function downloadBuffer(url) {
-  const headers = { 'User-Agent': 'reims-go-plugins-ci' }
-  if (process.env.GITHUB_TOKEN && url.includes('github.com')) {
-    headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`
+async function downloadBuffer(rawURL) {
+  let current = new URL(rawURL)
+  if (current.protocol !== 'https:') {
+    throw new Error(`Refusing non-HTTPS download URL: ${rawURL}`)
   }
-  const resp = await fetch(url, { headers, redirect: 'follow' })
-  if (!resp.ok) {
-    throw new Error(`HTTP ${resp.status} downloading ${url}`)
+  // Public plugin assets must be fetched without sending GITHUB_TOKEN.
+  const headers = { 'User-Agent': 'reims-go-plugins-ci' }
+  let resp
+  for (let hops = 0; hops < 10; hops++) {
+    resp = await fetch(current.toString(), { headers, redirect: 'manual' })
+    if (resp.status >= 300 && resp.status < 400) {
+      const loc = resp.headers.get('location')
+      if (!loc) throw new Error(`Redirect without Location header from ${current.toString()}`)
+      const next = new URL(loc, current)
+      if (next.protocol !== 'https:') {
+        throw new Error(`Refusing downgrade redirect to non-HTTPS URL: ${next.toString()}`)
+      }
+      current = next
+      continue
+    }
+    break
+  }
+  if (!resp || !resp.ok) {
+    throw new Error(`HTTP ${resp ? resp.status : 'unknown'} downloading ${rawURL}`)
   }
   const chunks = []
   let total = 0
@@ -553,7 +569,7 @@ async function main() {
           marketPlugins.push(built.marketItem)
           reportRows.push(built.reportRow)
         } else {
-          const { candidates, allReleases, totalDownloads } = await resolveLatestReleaseCandidates(entry, channel)
+          const { candidates, allReleases, totalDownloads } = await resolveLatestReleaseCandidates(entry, channel, trust)
           let built = null
           let lastErr = null
           // In PR --check mode, only accept the latest release; in scheduled publish mode,
