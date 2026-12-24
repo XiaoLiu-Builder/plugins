@@ -224,6 +224,19 @@
         "light",
         "赛博朋克"
       ]
+    },
+    {
+      "id": "opencore.assets",
+      "repo": "fvs98nzrzc-gif/Upload-Opencore-for-Reims-go",
+      "kind": "tool",
+      "trust": "community",
+      "channel": "stable",
+      "tags": [
+        "opencore",
+        "macos",
+        "download",
+        "mirror"
+      ]
     }
   ]
 }
