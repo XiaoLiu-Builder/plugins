@@ -56,6 +56,22 @@
       ]
     },
     {
+      "id": "heo1113.lang.ko-kr",
+      "repo": "Heo1113/reims-go-lang-ko-kr",
+      "kind": "locale",
+      "trust": "community",
+      "channel": "stable",
+      "tag_prefix": "heo1113-v",
+      "tags": [
+        "locale",
+        "i18n",
+        "ko-KR",
+        "korean",
+        "한국어",
+        "Heo1113"
+      ]
+    },
+    {
       "id": "abadx.lang.es-es",
       "repo": "AbadXDev/reims-go-lang-es-es",
       "kind": "locale",
