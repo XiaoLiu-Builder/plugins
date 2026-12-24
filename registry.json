@@ -210,6 +210,20 @@
         "restore-point",
         "automation"
       ]
+    },
+    {
+      "id": "instantr1chard.theme.cyberpunk",
+      "repo": "9thChasingWindGirl/reims-go-cyberpunk-theme",
+      "kind": "theme",
+      "trust": "community",
+      "channel": "stable",
+      "tags": [
+        "theme",
+        "cyberpunk",
+        "dark",
+        "light",
+        "赛博朋克"
+      ]
     }
   ]
 }
